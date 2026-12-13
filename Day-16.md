@@ -2,11 +2,11 @@
 
 ## Core Concept
 
-**Fast & Slow Pointer** (Tortoise and Hare Algorithm) ek two-pointer technique hai jismein `slow` pointer ek baar mein **1 step** chalta hai aur `fast` pointer **2 steps** chalta hai.
+**Fast & Slow Pointer** (Tortoise and Hare algorithm) is a two-pointer technique where the `slow` pointer moves **1 step** at a time and the `fast` pointer moves **2 steps**.
 
-- **Middle of Linked List:** Jab `fast` end par pahunchta hai, `slow` exact middle par hota hai.
-- **Cycle Detection:** Agar cycle hai, toh `fast` aur `slow` kisi ek point par zaroor milenge.
-- **Cycle Start Point:** Meeting point ke baad ek pointer ko `head` par reset karke dono ko **1-1 step** chalane par woh exact cycle ke start node par milte hain.
+- **Middle of a linked list:** when `fast` reaches the end, `slow` is at the exact middle.
+- **Cycle detection:** if a cycle exists, `fast` and `slow` are guaranteed to meet at some point.
+- **Cycle start point:** after they meet, reset one pointer to `head` and move both **1 step at a time**. They meet at the exact start node of the cycle.
 
 ---
 
@@ -15,9 +15,9 @@
 ### 1. Linked List Cycle II (LeetCode 142)
 
 **Approach:**
-1. `slow` aur `fast` pointers ko `head` se start karke check karein ki cycle exist karti hai ya nahi.
-2. Agar dono milte hain (`slow == fast`), toh `slow` ko wapas `head` par le aayein.
-3. Ab `slow` aur `fast` dono ko 1-1 step aage badhayein. Jahan dono dobara milenge, wahi cycle ka starting node hoga.
+1. Start `slow` and `fast` from `head` and check whether a cycle exists.
+2. If they meet (`slow == fast`), move `slow` back to `head`.
+3. Move both `slow` and `fast` one step at a time. The node where they meet again is the start of the cycle.
 
 **Complexity:** Time $O(N)$ | Space $O(1)$
 
@@ -53,9 +53,9 @@ public:
 ### 2. Happy Number (LeetCode 202)
 
 **Approach:**
-1. Kisi bhi number ke digits ke square ka sum nikaalne ke liye ek helper function `sqsum` banayein.
-2. Is sequence ko ek implicit linked list ki tarah treat karein: `slow` ko 1 baar `sqsum` se aur `fast` ko 2 baar `sqsum` se update karein.
-3. Agar `fast == 1` ho jaaye toh number Happy hai (`true`), aur agar `slow == fast` ho jaaye (cycle ban jaaye) toh `false`.
+1. Write a helper function `sqsum` that returns the sum of the squares of a number's digits.
+2. Treat the sequence of values as an implicit linked list: update `slow` with one call to `sqsum` and `fast` with two calls.
+3. If `fast == 1`, the number is happy (`true`). If `slow == fast` (a cycle forms), return `false`.
 
 **Complexity:** Time $O(\log N)$ | Space $O(1)$
 
@@ -91,9 +91,9 @@ public:
 ### 3. Delete the Middle Node of a Linked List (LeetCode 2095)
 
 **Approach:**
-1. Agar list mein 0 ya 1 node hai, toh `nullptr` return karein.
-2. Middle node delete karne ke liye humein usse ek step peeche rukna hota hai, isliye `fast` ko pehle hi 2 steps aage (`head->next->next`) se start karein.
-3. Jab `fast` end par pahunchega, `slow` middle se just pehle wale node par hoga. `slow->next` ko bypass karke delete kar dein.
+1. If the list has 0 or 1 nodes, return `nullptr`.
+2. To delete the middle node, we need to stop one step before it. So start `fast` two steps ahead (`head->next->next`).
+3. When `fast` reaches the end, `slow` sits just before the middle node. Bypass `slow->next` and delete it.
 
 **Complexity:** Time $O(N)$ | Space $O(1)$
 
@@ -123,6 +123,6 @@ public:
 
 ## My Learnings & Mistakes to Avoid
 
-- **Pointer Update Bug:** Loop ke andar pointers ko unki current state (`slow`, `fast`) se update karna hai, na ki initial input variable (`n`) se.
-- **Single-Pass Optimization:** Middle node se ek step peeche rukne ke liye extra loop chalane ki zaroorat nahi hai. `fast` pointer ko `head->next->next` se initialize karke ek hi pass mein kaam ho jaata hai.
-- **Consistency:** C++ mein `NULL` aur `nullptr` ko mix mat karo, aur removed node par `delete` call karna mat bhoolo.
+- **Pointer update bug:** inside the loop, update pointers from their current state (`slow`, `fast`), not from the original input variable (`n`).
+- **Single-pass optimization:** no extra loop is needed to stop one step before the middle. Initialize `fast` at `head->next->next` and finish in one pass.
+- **Consistency:** don't mix `NULL` and `nullptr` in C++, and remember to call `delete` on the removed node.
